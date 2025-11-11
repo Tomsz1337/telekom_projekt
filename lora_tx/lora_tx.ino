@@ -25,37 +25,28 @@ void setup() {
 
   Serial.println("Starting GPS...");
 
-  pinMode(12, OUTPUT);      // pin EN GPS
-  digitalWrite(12, HIGH);   // włącz zasilanie GPS
   SerialGPS.begin(9600, SERIAL_8N1, 34, 12);
   Serial.println("GPS started");
 }
 
 void loop()
 {
-  // Serial.print("Sending Packet: ");
-  // Serial.println(counter);
-  
-  // LoRa.beginPacket();
-  // LoRa.print("hello");
-  // LoRa.print(counter);
-  // LoRa.endPacket();
-
-  // counter++;
-
-  // delay(5000);
   while (SerialGPS.available() > 0) {
     gps.encode(SerialGPS.read());
 
-    if (gps.location.isUpdated()) {
-      Serial.print("Lat: ");
-      Serial.print(gps.location.lat(), 6);
-      Serial.print("  Lon: ");
-      Serial.print(gps.location.lng(), 6);
-      Serial.print("  Sat: ");
-      Serial.print(gps.satellites.value());
-      Serial.print("  Alt: ");
-      Serial.println(gps.altitude.meters());
+    if (gps.location.isUpdated()) 
+    {
+      LoRa.beginPacket();
+      LoRa.print("Lat: ");
+      LoRa.print(gps.location.lat(), 6);
+      LoRa.print("  Lon: ");
+      LoRa.print(gps.location.lng(), 6);
+      LoRa.print("  Sat: ");
+      LoRa.print(gps.satellites.value());
+      LoRa.print("  Alt: ");
+      LoRa.println(gps.altitude.meters());
+      LoRa.endPacket();
     }
   }
+  delay(1000);
 }

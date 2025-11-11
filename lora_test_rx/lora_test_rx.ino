@@ -5,7 +5,6 @@ void setup()
 {
   Serial.begin(115200);
   while (!Serial);
-  // Ustawienia pinów LoRa dla TTGO T-Beam
   LoRa.setPins(18, 23, 26);
   Serial.println("LoRa Receiver");
 
@@ -18,18 +17,15 @@ void setup()
 
 void loop() 
 {
-  // try to parse packet
   int packetSize = LoRa.parsePacket();
-  if (packetSize) {
-    // received a packet
+  if (packetSize)
+  {
     Serial.print("Received packet '");
 
-    // read packet
-    while (LoRa.available()) {
+    while (LoRa.available())
+    {
       Serial.print((char)LoRa.read());
     }
-
-    // print RSSI of packet
     Serial.print("' with RSSI ");
     Serial.println(LoRa.packetRssi());
   }
